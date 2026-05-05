@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="001-create-wallet-table" author="wallet-dev">
+        <comment>Create wallet table with auto-increment Long primary key and balance</comment>
+
+        <createTable tableName="wallet">
+            <column name="wallet_id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="balance" type="numeric(19,2)" defaultValueNumeric="0.00">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamp with time zone" defaultValueComputed="NOW()">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp with time zone" defaultValueComputed="NOW()">
+                <constraints nullable="false"/>
+            </column>
+            <column name="version" type="bigint" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Ensure balance never goes negative at DB level -->
+        <sql>
+            ALTER TABLE wallet ADD CONSTRAINT wallet_balance_non_negative CHECK (balance >= 0);
+        </sql>
+
+        <!-- Index on wallet_id is implicit via PK, but explicit for clarity -->
+        <createIndex tableName="wallet" indexName="idx_wallet_id">
+            <column name="wallet_id"/>
+        </createIndex>
+
+    </changeSet>
+
+    <changeSet id="002-insert-test-wallets" author="wallet-dev">
+        <comment>Insert some test wallets for development</comment>
+
+        <insert tableName="wallet">
+            <column name="wallet_id" value="1"/>
+            <column name="balance" valueNumeric="1000.00"/>
+        </insert>
+        <insert tableName="wallet">
+            <column name="wallet_id" value="2"/>
+            <column name="balance" valueNumeric="5000.00"/>
+        </insert>
+
+    </changeSet>
+
+</databaseChangeLog>
+

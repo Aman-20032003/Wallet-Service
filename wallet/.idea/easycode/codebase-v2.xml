@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="com.obiscr.chatgpt.settings.EasyCodeState">
+    <option name="projectFiles" value="$PROJECT_DIR$/wallet/src/main/java/com/wallet/controller/request/WalletOperationRequest.java;D:/project/wallet/wallet/src/main/java/com/wallet/controller/response/ErrorResponse.java;D:/project/wallet/wallet/src/main/java/com/wallet/controller/response/WalletResponse.java;D:/project/wallet/wallet/src/main/java/com/wallet/controller/WalletController.java;D:/project/wallet/wallet/src/main/java/com/wallet/exception/GlobalExceptionHandler.java;D:/project/wallet/wallet/src/main/java/com/wallet/exception/InsufficientFundsException.java;D:/project/wallet/wallet/src/main/java/com/wallet/exception/WalletNotFoundException.java;D:/project/wallet/wallet/src/main/java/com/wallet/repository/Model/OperationType.java;D:/project/wallet/wallet/src/main/java/com/wallet/repository/Model/Wallet.java;D:/project/wallet/wallet/src/main/java/com/wallet/repository/WalletRepository.java;D:/project/wallet/wallet/src/main/java/com/wallet/service/WalletService.java;D:/project/wallet/wallet/src/main/java/com/wallet/WalletApplication.java;D:/project/wallet/wallet/src/test/java/com/wallet/WalletApplicationTests.java;D:/project/wallet/wallet/HELP.md" />
+  </component>
+</project>
